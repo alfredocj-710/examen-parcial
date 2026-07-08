@@ -1,0 +1,62 @@
+<div >
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h4>📝 Registrar Nueva Mascota</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="guardarMascota()" #formMascota="ngForm">
+        
+        <div class="mb-3">
+          <label class="form-label">Especie</label>
+          <select class="form-select" [(ngModel)]="nuevaEspecie" name="especie">
+            <option value="Perro">Perro 🐶</option>
+            <option value="Gato">Gato 🐱</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Nombre de la mascota</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevoNombre" name="nombre" required>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <label class="form-label">Nombre del dueño</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevoDuenoNombre" name="duenoNombre" required>
+          </div>
+          <div class="col">
+            <label class="form-label">Teléfono del dueño</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevoDuenoTelefono" name="duenoTelefono" required>
+          </div>
+        </div>
+
+     
+        @if (nuevaEspecie === 'Perro') {
+          <div class="mb-3">
+            <label class="form-label">Raza</label>
+            <input type="text" class="form-control" [(ngModel)]="nuevaRaza" name="raza">
+          </div>
+        }
+        @if (nuevaEspecie === 'Gato') {
+          <div class="mb-3">
+            <label class="form-label">¿Es gato de interior?</label>
+            <div class="form-check form-check-inline ms-3">
+ 
+              <input class="form-check-input" type="radio" name="indoor" id="indoorSi" value="si" [(ngModel)]="nuevoIndoor">
+              <label class="form-check-label" for="indoorSi">Sí</label>
+            </div>
+            <div class="form-check form-check-inline">
+            
+              <input class="form-check-input" type="radio" name="indoor" id="indoorNo" value="no" [(ngModel)]="nuevoIndoor">
+              <label class="form-check-label" for="indoorNo">No</label>
+            </div>
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="!formMascota.form.valid">
+          Guardar Mascota
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

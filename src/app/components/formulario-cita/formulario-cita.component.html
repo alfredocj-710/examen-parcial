@@ -1,0 +1,39 @@
+<div class="card shadow">
+  <div class="card-header bg-warning text-dark">
+    <h4>📅 Agendar Nueva Cita</h4>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="agendarCita()">
+      
+      <div class="mb-3">
+        <label class="form-label">Mascota</label>
+        <select class="form-select" [(ngModel)]="mascotaIdSeleccionada" name="mascota" required>
+     
+          <option [ngValue]="0" disabled>Seleccione una mascota...</option>
+          @for (mascota of mascotas(); track mascota.id) {
+          
+            <option [ngValue]="mascota.id">{{ mascota.nombre }} ({{ mascota.especie }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-control" [(ngModel)]="nuevaFecha" name="fecha" required>
+        </div>
+        <div class="col">
+          <label class="form-label">Hora</label>
+          <input type="time" class="form-control" [(ngModel)]="nuevaHora" name="hora" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Motivo de la cita</label>
+        <input type="text" class="form-control" [(ngModel)]="nuevoMotivo" name="motivo" required>
+      </div>
+
+      <button type="submit" class="btn btn-warning w-100">Agendar Cita</button>
+    </form>
+  </div>
+</div>
